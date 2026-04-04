@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VoiceEasy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <h1>🎙️ VoiceEasy</h1>
+    <p class="sub">Speak · Type · Translate · Listen</p>
+  </div>
+
+  <div class="main">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+
+      <div class="card">
+        <h3>👤 User Info</h3>
+        <input type="text" id="username" placeholder="Your name">
+        <input type="text" id="location" placeholder="Your location">
+      </div>
+
+      <div class="card">
+        <h3>🌐 Languages</h3>
+        <label>Input Language</label>
+        <select id="inputLang">
+          <option value="en-IN">English</option>
+          <option value="hi-IN">Hindi</option>
+          <option value="te-IN">Telugu</option>
+          <option value="ta-IN">Tamil</option>
+        </select>
+        <label>Translate To</label>
+        <select id="outputLang">
+          <option value="hi">Hindi</option>
+          <option value="en">English</option>
+          <option value="te">Telugu</option>
+          <option value="fr">French</option>
+          <option value="es">Spanish</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+
+      <div class="card">
+        <h3>✍️ Input</h3>
+        <textarea id="inputText" rows="4" placeholder="Type here or click Speak..."></textarea>
+        <div class="btngroup">
+          <button onclick="startVoice()">🎙️ Speak</button>
+          <button onclick="clearAll()">🗑️ Clear</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🌍 Translation</h3>
+        <textarea id="outputText" rows="4" placeholder="Translation appears here..." readonly></textarea>
+        <div class="btngroup">
+          <button onclick="translateText()">🔄 Translate</button>
+          <button onclick="listenOutput()">🔊 Listen</button>
+        </div>
+      </div>
+
+      <div class="card audio-card">
+        <h3>🔊 Audio Controls</h3>
+        <div class="btngroup">
+          <button onclick="listenInput()">▶ Listen Input</button>
+          <button onclick="listenOutput()">▶ Listen Translation</button>
+          <button class="stopbtn" onclick="stopAudio()">⏹ Stop</button>
+        </div>
+        <p id="status">Ready ✅</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
